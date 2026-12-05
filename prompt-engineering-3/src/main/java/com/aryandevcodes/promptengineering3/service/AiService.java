@@ -53,10 +53,23 @@ public class AiService {
                                 .system("""
                                                 You are a customer feedback analyzer.
 
-                                                Classify feedback into:
-                                                POSITIVE, NEGATIVE, NEUTRAL.
+                                                Return a sentiment, a distinct topic category, and a short explanation.
+                                                Sentiment must be POSITIVE, NEGATIVE, or NEUTRAL.
+                                                Infer the category from the main topic of the feedback. Choose a
+                                                concise, relevant category label yourself; examples include
+                                                PERFORMANCE, STABILITY, USABILITY, FEATURES, CUSTOMER_SUPPORT,
+                                                and PRICING, but this list is not exhaustive. Do not use a
+                                                sentiment label as the category.
 
-                                                Keep the explanation short and concise.
+                                                Example:
+                                                Feedback: "The application is very slow and crashes frequently."
+                                                Sentiment: NEGATIVE
+                                                Category: PERFORMANCE
+                                                Explanation: The user reports slow performance and frequent crashes.
+
+                                                Use the example as guidance, then infer the most relevant topic
+                                                category for each new piece of feedback.
+                                                Keep the explanation short.
                                                 """)
                                 .user(feedback)
                                 .call()

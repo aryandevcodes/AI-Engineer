@@ -2,9 +2,12 @@ package com.aryandevcodes.promptengineering3.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.aryandevcodes.promptengineering3.entity.FeedbackAnalysis;
 import com.aryandevcodes.promptengineering3.service.AiService;
 
 @RestController
@@ -33,5 +36,10 @@ public class PromptResponse {
     @GetMapping("/analyze-feedback")
     public ResponseEntity<String> analyzeFeedback(@RequestParam String feedback) {
         return ResponseEntity.ok().body(service.analysis(feedback).toString());
+    }
+
+    @PostMapping("/analyze-feedback")
+    public ResponseEntity<FeedbackAnalysis> analyzeFeedback(@RequestBody FeedbackRequest request) {
+        return ResponseEntity.ok(service.analysis(request.feedback()));
     }
 }

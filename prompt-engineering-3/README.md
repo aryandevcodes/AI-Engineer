@@ -38,26 +38,32 @@ public record FeedbackAnalysis(
 
 ## Output
 
-```java
-FeedbackAnalysis[sentiment=negative,
-                category=NEGATIVE,
-                explanation=The feedback indicates a very bad experience.]
+```json
+{
+  "sentiment": "NEGATIVE",
+  "category": "PERFORMANCE",
+  "explanation": "The user reports slow performance and frequent crashes."
+}
 ```
 
 ## Analyze feedback
 
-The endpoint accepts a feedback string and asks the model to return structured sentiment, category, and explanation values:
+Send feedback as JSON to receive a JSON response with distinct sentiment and topic category fields:
 
-```bash
-curl --get "http://localhost:8080/analyze-feedback" \
-  --data-urlencode "feedback=The application is slow and crashes frequently"
+```http
+POST /analyze-feedback
+Content-Type: application/json
+
+{
+  "feedback": "The application is very slow and crashes frequently."
+}
 ```
 
 ## Request flow
 
 ```mermaid
 flowchart LR
-    Client["HTTP client<br/>GET /ask or /generate-questions"]
+    Client["HTTP client<br/>GET /ask or /generate-questions<br/>POST /analyze-feedback"]
     Controller["PromptResponse<br/>REST controller"]
     Service["AiService<br/>ask or generateQuestions"]
     ChatClient["ChatClient<br/>dynamic prompt + default system instructions"]
