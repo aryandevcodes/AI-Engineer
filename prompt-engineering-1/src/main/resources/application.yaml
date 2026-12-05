@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: prompt-engineering-1
+  ai:
+    openai:
+      api-key: ${GROQ_AI}
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        model: openai/gpt-oss-20b
+        temperature: 0.7
