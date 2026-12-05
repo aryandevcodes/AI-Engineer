@@ -1,6 +1,6 @@
 # AI-Engineer
 
-A collection of AI engineering projects. Each project is maintained as its own Git repository and included here as a submodule.
+A monorepo for AI engineering projects. Each project lives in its own regular folder.
 
 ## Projects
 
@@ -8,14 +8,8 @@ A collection of AI engineering projects. Each project is maintained as its own G
 
 ## Clone
 
-Clone this repository together with its projects:
+Clone the repository:
 
 ```bash
-git clone --recurse-submodules https://github.com/aryandevcodes/AI-Engineer.git
-```
-
-If you already cloned it without submodules, initialize them with:
-
-```bash
-git submodule update --init --recursive
+git clone https://github.com/aryandevcodes/AI-Engineer.git
 ```
