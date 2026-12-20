@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f4">
+    <title>Mirth — your bright sidekick</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" th:href="@{/css/chat.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Application sidebar">
+        <a class="brand" href="/" aria-label="Mirth home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M7.5 18.2c0-5.3 3.8-9.2 8.5-9.2s8.5 3.9 8.5 9.2c0 3.1-1.6 5-4.1 5-1.9 0-3.1-1.1-4.4-1.1s-2.5 1.1-4.4 1.1c-2.5 0-4.1-1.9-4.1-5Z" fill="currentColor"/>
+                    <path d="M12 16.3h.1m7.8 0h.1M12.9 19c.8.8 1.8 1.2 3.1 1.2s2.3-.4 3.1-1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="m8.1 8.1-1.4-1.4m17.2 1.4 1.4-1.4M16 5V3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="brand-name">mirth<span>.</span></span>
+        </a>
+
+        <div class="sidebar-main">
+            <div class="workspace-label">A GOOD PLACE TO START</div>
+            <div class="sidebar-note">
+                <div class="note-icon" aria-hidden="true">✦</div>
+                <p>A little curiosity goes a long way.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="online-status"><span class="status-dot"></span> Ready when you are</div>
+            <div class="profile">
+                <div class="profile-avatar" aria-hidden="true">Y</div>
+                <div class="profile-copy"><strong>Mirth</strong><span>Your AI sidekick</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div class="mobile-brand">
+                <span class="brand-mark small" aria-hidden="true">✦</span>
+                <span>mirth<span class="brand-period">.</span></span>
+            </div>
+            <div class="chat-context">
+                <span class="context-icon" aria-hidden="true">✦</span>
+                <span>Everyday chat</span>
+                <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </div>
+            <a class="topbar-link" href="https://github.com/aryandevcodes/AI-Engineer" target="_blank" rel="noreferrer">
+                <span>Made for curious minds</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 4h5v5m-.5-4.5-7 7"/><path d="M14 11v4.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5H9"/></svg>
+            </a>
+        </header>
+
+        <section class="conversation" aria-label="Chat conversation">
+            <div class="welcome" id="welcome">
+                <div class="welcome-art" aria-hidden="true">
+                    <div class="art-orbit orbit-one"></div>
+                    <div class="art-orbit orbit-two"></div>
+                    <div class="art-spark spark-one">✳</div>
+                    <div class="art-spark spark-two">✦</div>
+                    <div class="art-center">☺</div>
+                </div>
+                <div class="eyebrow"><span></span> YOUR FRIENDLY AI SIDEKICK</div>
+                <h1>Good ideas start<br>with <span>a little chat.</span></h1>
+                <p class="welcome-copy">Ask the big questions, untangle the little things,<br class="desktop-break"> or just see where a conversation takes you.</p>
+
+                <div class="suggestions" aria-label="Try asking">
+                    <button class="suggestion" type="button" data-prompt="Tell me a surprisingly funny fact about the ocean">
+                        <span class="suggestion-icon coral">↗</span>
+                        <span><strong>Surprise me</strong><small>with a funny fact</small></span>
+                    </button>
+                    <button class="suggestion" type="button" data-prompt="Help me think of a creative name for a cozy neighborhood coffee shop">
+                        <span class="suggestion-icon lilac">✳</span>
+                        <span><strong>Get creative</strong><small>with a fresh idea</small></span>
+                    </button>
+                    <button class="suggestion" type="button" data-prompt="Explain why the sky is blue like I'm a curious 10-year-old">
+                        <span class="suggestion-icon mint">☼</span>
+                        <span><strong>Make it make sense</strong><small>without the jargon</small></span>
+                    </button>
+                </div>
+            </div>
+            <div class="message-list" id="message-list" aria-live="polite"></div>
+        </section>
+
+        <footer class="composer-area">
+            <form class="composer" id="chat-form">
+                <label class="sr-only" for="message-input">Message Mirth</label>
+                <textarea id="message-input" name="message" rows="1" maxlength="4000"
+                          placeholder="Ask me anything..." autocomplete="off"></textarea>
+                <div class="composer-bottom">
+                    <span class="composer-hint"><span class="hint-spark">✦</span> A curious mind is a happy mind</span>
+                    <div class="composer-actions">
+                        <span class="key-hint">↵ <span>to send</span></span>
+                        <button class="stop-button" id="stop-button" type="button" aria-label="Stop response" hidden>
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.5"/></svg>
+                        </button>
+                        <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m0 0L5.5 9.5M10 5l4.5 4.5"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <p class="disclaimer">Mirth can get things wrong. Keep your own good judgment in the loop.</p>
+        </footer>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/highlight.min.js"></script>
+<script th:src="@{/js/chat.js}" defer></script>
+</body>
+</html>
